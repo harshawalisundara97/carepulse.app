@@ -1,4 +1,26 @@
-# Git & Release Workflow — Follow Strictly
+# Git Workflow – Main Branch Only
+
+**This section takes precedence over every other git/branching instruction in this file.**
+
+This repository uses ONLY the `main` branch. Every Claude Code session must follow these rules:
+
+- Always work directly on `main`.
+- Never create new branches — no feature, fix, development or temporary branches.
+- Never switch to another branch.
+- All development, UI/UX improvements, bug fixes and enhancements are implemented directly on `main`.
+- Commit changes directly to `main` and push to `origin main`.
+- Only `main` should exist locally and on GitHub. If another branch ever appears, flag it to the user
+  before merging or deleting it.
+- Testing still applies: write/update tests for touched features and run the test suite before
+  committing; confirm the GitHub Actions run on `main` passes after pushing. If something can't be
+  run, say so explicitly.
+- If branch protection or required checks block a push to `main`, do not bypass them: report the
+  exact blocker and keep the work safe.
+
+The older branch/PR rules in Sections 1, 3 and 4 below are kept for history only; where they mention
+feature branches, PRs or branch deletion, they are superseded by this section.
+
+# Git & Release Workflow — Superseded by "Git Workflow – Main Branch Only" (testing rules still apply)
 
 ## 1. Branching
 - Never commit or push directly to `main`.
