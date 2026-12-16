@@ -1,31 +1,22 @@
-# Git & Release Workflow — Follow Strictly
+# Git Workflow – Main Branch Only
 
-## 1. Branching
-- Never commit or push directly to `main`.
-- All work (features, bug fixes) happens on a dedicated branch off `main`:
-  - `feature/<short-name>` for new features
-  - `fix/<short-name>` for bug fixes
-- Branch names should be short, lowercase, hyphenated.
+This repository uses ONLY the `main` branch. Every Claude Code session must follow these rules:
 
-## 2. During development
-- Keep commits scoped to the branch's purpose.
-- Test manually as we go, but do not consider the branch "done" until Section 3 is complete.
-
-## 3. Before opening a Pull Request
-Before I say "create a PR" / "let's PR this", you must:
-1. Check whether test cases exist for the feature/fix being touched, **and** for any existing related features that currently lack tests. If missing, write them.
-2. Run the full test suite locally and show me the results.
-3. If GitHub Actions CI is configured, confirm the workflow/build passes (check `.github/workflows/`, and if possible, check the latest run status) before proceeding.
-4. Only after tests + build are green, open the PR.
-5. Do not silently skip any of steps 1–4. If something can't be run (e.g., no CI configured yet), tell me explicitly instead of assuming it's fine.
-
-## 4. After PR approval & merge
-- Once a PR is approved and merged into `main`, **ask me for confirmation before deleting the feature branch** (both local and remote, if applicable). Never delete it automatically.
-- Wait for my explicit "yes, delete it" before running the delete.
-
-## 5. General rule of thumb
-- Test coverage first, PR second, merge third, branch cleanup last (with my confirmation).
-- If any step is ambiguous or CI/test setup is missing in a given repo, flag it and ask rather than guessing.
+1. **Always work directly on `main`.**
+2. **Never create new branches** — no feature, fix, development or temporary branches.
+3. **Never switch to another branch.**
+4. **Commit changes directly to `main`.** Keep each commit scoped to one purpose.
+5. **Run relevant tests before committing.** Write or update tests for the feature/fix being touched
+   (and for related existing features that lack them), then run the test suite
+   (`./gradlew testDebugUnitTest`) and show the results. If something can't be run, say so
+   explicitly instead of assuming it's fine.
+6. **Push directly to GitHub `main`** (`git push origin main`) when repository protections allow it.
+   After pushing, check that the GitHub Actions run (`.github/workflows/android.yml`) on `main` passes.
+7. **Never force-push, never delete `main`, never rewrite published history.**
+8. If branch protection, rulesets or required checks block a push, do not bypass them: report the
+   exact blocker and keep the work safe locally.
+9. Only `main` should exist locally and on GitHub. If another branch ever appears, flag it to the
+   user and confirm before merging or deleting it.
 
 # Frontend Design Language — Follow for All UI Work
 
